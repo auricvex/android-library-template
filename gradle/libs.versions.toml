@@ -20,7 +20,7 @@ bcv = "0.18.2"
 # (the BCV ABI worker needs them at runtime). Kept here for Dependabot
 # surface; move them together with the build-logic literals.
 kotlin-metadata-jvm = "2.5.0"
-asm = "9.10.1"
+asm = "9.11.1"
 # Patched versions of transitive build-tooling deps (guava, Bouncy
 # Castle, jose4j, JDOM, Commons Lang, HttpClient). AGP / the Kotlin
 # plugin pull old, Dependabot-flagged versions onto the buildscript
