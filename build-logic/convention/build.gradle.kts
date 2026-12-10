@@ -29,7 +29,7 @@ dependencies {
     // Transitive through AGP today; declared so an AGP bump can't break
     // the gate.
     implementation("org.ow2.asm:asm:9.10.1")
-    implementation("org.ow2.asm:asm-tree:9.10.1")
+    implementation("org.ow2.asm:asm-tree:9.11.1")
 }
 
 // The AGP/Kotlin plugin markers above pull old versions of these
