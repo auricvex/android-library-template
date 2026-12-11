@@ -31,6 +31,7 @@ buildtool-jose4j = "0.9.6"
 buildtool-jdom2 = "2.0.6.1"
 buildtool-commons-lang3 = "3.18.0"
 buildtool-httpclient = "4.5.14"
+buildtool-jackson = "2.22.3"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -50,6 +51,8 @@ buildtool-jose4j = { module = "org.bitbucket.b_c:jose4j", version.ref = "buildto
 buildtool-jdom2 = { module = "org.jdom:jdom2", version.ref = "buildtool-jdom2" }
 buildtool-commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "buildtool-commons-lang3" }
 buildtool-httpclient = { module = "org.apache.httpcomponents:httpclient", version.ref = "buildtool-httpclient" }
+buildtool-jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "buildtool-jackson" }
+buildtool-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "buildtool-jackson" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
