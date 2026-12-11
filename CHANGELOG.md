@@ -13,6 +13,8 @@ for the Kotlin API surface.
 - CI consolidated into one `ci.yml` (Lint / Test / Build jobs) with a
   shared Gradle cache written only by `main`, docs-only
   `paths-ignore`, and job timeouts, matching the other templates.
+- Gradle wrapper 9.9.3 → 9.9.4 (lint flags the older wrapper as an
+  error once a newer Gradle ships).
 
 ## [0.1.0] - 2026-12-10
 

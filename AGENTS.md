@@ -23,7 +23,7 @@ these notes explain the rules it is built on, so a rename keeps them.
   put on `PATH` -- if `just` is not found, run
   `export PATH="$HOME/.cargo/bin:$PATH"` first.
 
-- Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.3, JDK 17, Compose BOM
+- Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.4, JDK 17, Compose BOM
   2026.12.00 (sample only), compileSdk 37.2 / targetSdk 37 /
   minSdk 24, detekt 1.23.8, ktlint Gradle plugin 14.2.0 (engine
   1.5.0), vanniktech maven-publish 0.37.0, Dokka 2.3.0, BCV 0.18.2,

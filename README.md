@@ -132,7 +132,7 @@ publication pattern from android-uniffi-template.
 
 ### Version pins
 
-- Kotlin `2.5.0`, AGP `9.5.3`, Gradle `9.9.3`, JDK 17,
+- Kotlin `2.5.0`, AGP `9.5.3`, Gradle `9.9.4`, JDK 17,
   vanniktech maven-publish `0.37.0`, Dokka `2.3.0`, BCV `0.18.2`.
 - The AGP markers, the vanniktech/Dokka markers and the Compose BOM
   (`2026.12.00`) are pinned in `build-logic`, not in the version
