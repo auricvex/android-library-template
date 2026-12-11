@@ -8,6 +8,27 @@ for the Kotlin API surface.
 
 ## [Unreleased]
 
+### Added
+
+- Weekly `audit.yml`: OSV-Scanner over the Gradle dependency graph
+  (lockfiles generated in-job; library, sample, and build-logic
+  scanned), failing on known vulnerabilities.
+- Tag-driven `release.yml` + `RELEASING.md`: signed Maven Central
+  deployment with a manual publish in the Central Portal, GitHub
+  Release with the changelog section as notes and the AAR attached,
+  and a dry-run dispatch that needs no secrets.
+
+### Changed
+
+- Publishing now declares `publishToMavenCentral()` (manual release);
+  signing still only applies when a key is present, so local
+  `publishToMavenLocal` stays unsigned.
+
+### Fixed
+
+- Pinned jackson to 2.22.3 in build tooling (Dokka's runtime resolved
+  the vulnerable 2.22.2; found by the new audit).
+
 ### Changed
 
 - CI consolidated into one `ci.yml` (Lint / Test / Build jobs) with a

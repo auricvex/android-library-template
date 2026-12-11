@@ -106,8 +106,12 @@ subset reuse, diverging releases).
   `singleVariant("release")` + `afterEvaluate` publication, as in
   android-uniffi-template) is the documented fallback if vanniktech
   ever fights a future AGP.
-- Maven Central is a separate step: claim a namespace, add GPG
-  signing, wire the Central Portal credentials.
+- Maven Central release is wired: `publishToMavenCentral()` (manual
+  release — publish by hand in the Central Portal), tag-triggered
+  `release.yml` (tag must match `coordinates()` version, changelog
+  section required, dry-run dispatch available), weekly OSV-Scanner
+  `audit.yml`. One-time namespace/GPG/secrets setup: `RELEASING.md`.
+  Never tag or publish without the owner's explicit approval.
 - BCV 0.18.2 is wired in v1 (see README.md): hand-rolled `apiBuild`
   / `apiCheck` / `apiDump` in the library convention plugin, because
   BCV's own registration never fires under AGP 9 (BCV#312). `check`

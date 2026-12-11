@@ -25,7 +25,7 @@ pure-Kotlin one.
 | `build-logic/` | Convention plugins (AGP markers and the Compose BOM are pinned here, not in the version catalog) |
 | `gradle/libs.versions.toml` | Version catalog for everything else |
 | `scripts/` | `rename.sh`, `check-prereqs.sh`, `check-version-pins.sh` |
-| `.github/workflows/` | One consolidated `ci.yml` (Lint / Test / Build jobs) + Dependabot weekly |
+| `.github/workflows/` | `ci.yml` (Lint / Test / Build), weekly `audit.yml`, tag-driven `release.yml` + Dependabot weekly |
 
 ## Requirements
 
@@ -124,8 +124,11 @@ in `build-logic`, `mavenPublishing` coordinates + POM in
 `library/build.gradle.kts`): one `publishToMavenLocal` lands the AAR
 + sources jar + Javadoc jar (real Dokka HTML) + POM + `.module`
 under `io/github/auricvex/android-library-template/0.1.0/`.
-Claiming a Maven Central namespace, adding GPG signing, and wiring
-the Central Portal credentials is a separate, credentialled step.
+Releasing to Maven Central is wired up: `publishToMavenCentral()`
+with a manual release (the deployment waits in the Central Portal
+for a hand publish), driven by the tag-triggered `release.yml`.
+Claiming the namespace, the GPG key, and the repository secrets are
+one-time setup — see `RELEASING.md`.
 If vanniktech ever fights a future AGP, the hand-rolled fallback is
 the `maven-publish` + `singleVariant("release")` + `afterEvaluate`
 publication pattern from android-uniffi-template.
@@ -143,12 +146,26 @@ publication pattern from android-uniffi-template.
 
 ## CI
 
-One consolidated workflow (`ci.yml`) on `push` / `pull_request` to
-`main`, three jobs: Lint (version-pin guard, lint, detekt, ktlint,
-`apiCheck`), Test (JVM unit tests), Build (AAR + sample APK, AAR
-artifact). Docs-only changes are skipped via `paths-ignore`; the
-shared Gradle cache is written only by `main`, PRs restore it
-read-only. Dependabot runs weekly for gradle and GitHub Actions.
+Three workflows:
+
+- `ci.yml` — one consolidated workflow on `push` / `pull_request` to
+  `main`, three jobs: Lint (version-pin guard, lint, detekt, ktlint,
+  `apiCheck`), Test (JVM unit tests), Build (AAR + sample APK, AAR
+  artifact). Docs-only changes are skipped via `paths-ignore`; the
+  shared Gradle cache is written only by `main`, PRs restore it
+  read-only.
+- `audit.yml` — weekly (plus manual dispatch) OSV-Scanner run over
+  the Gradle dependency graph: lockfiles are generated in-job and
+  the library, sample, and build-logic graphs are scanned. A known
+  vulnerability fails the job.
+- `release.yml` — on a `v*` tag: verifies the tag matches the
+  `coordinates()` version and a `CHANGELOG.md` section exists, runs
+  the check gate, uploads a signed deployment to Maven Central
+  (manual publish in the Central Portal), and creates the GitHub
+  Release with the AAR attached. Dispatch it with `dry_run=true` to
+  verify the publication without uploading. See `RELEASING.md`.
+
+Dependabot runs weekly for gradle and GitHub Actions.
 
 Instrumented tests (`:sample:connectedDebugAndroidTest`) run locally on
 the dev VM emulator only, not in CI: GitHub Linux runners have no

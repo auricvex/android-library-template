@@ -80,10 +80,12 @@ mavenPublishing {
             developerConnection = "scm:git:ssh://git@github.com/auricvex/android-library-template.git"
         }
     }
-    // Maven Local only: no publishToMavenCentral(), no credentials.
-    // Signing only when a key is present (CI passes one in for a
-    // release); Maven Central claiming + credentials is a separate,
-    // credentialled step.
+    // Manual release: the deployment sits in the Central Portal until
+    // it is published there by hand -- nothing auto-releases. The
+    // Release workflow supplies credentials from repository secrets;
+    // see RELEASING.md. Signing only when a key is present, so local
+    // publishToMavenLocal stays unsigned and credential-free.
+    publishToMavenCentral()
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
