@@ -8,6 +8,12 @@ for the Kotlin API surface.
 
 ## [Unreleased]
 
+### Changed
+
+- CI consolidated into one `ci.yml` (Lint / Test / Build jobs) with a
+  shared Gradle cache written only by `main`, docs-only
+  `paths-ignore`, and job timeouts, matching the other templates.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

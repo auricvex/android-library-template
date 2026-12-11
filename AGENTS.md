@@ -71,7 +71,7 @@ these notes explain the rules it is built on, so a rename keeps them.
 
 - JVM unit tests in `library/src/test/` (JUnit 5 Jupiter,
   `useJUnitPlatform()`): the base gate. They run on the host JVM —
-  `just test`, the CI Test workflow, and inside `just ci`.
+  `just test`, the CI Test job, and inside `just ci`.
 - The sample's instrumented test exercises the library on the x86_64
   emulator. It runs locally only, never in CI: GitHub Linux runners
   have no hardware acceleration and the emulator never boots there.

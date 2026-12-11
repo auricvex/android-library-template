@@ -25,7 +25,7 @@ pure-Kotlin one.
 | `build-logic/` | Convention plugins (AGP markers and the Compose BOM are pinned here, not in the version catalog) |
 | `gradle/libs.versions.toml` | Version catalog for everything else |
 | `scripts/` | `rename.sh`, `check-prereqs.sh`, `check-version-pins.sh` |
-| `.github/workflows/` | One workflow per stage (`check`, `test`, `build`) + Dependabot weekly |
+| `.github/workflows/` | One consolidated `ci.yml` (Lint / Test / Build jobs) + Dependabot weekly |
 
 ## Requirements
 
@@ -143,10 +143,12 @@ publication pattern from android-uniffi-template.
 
 ## CI
 
-One workflow per stage, all on `push` / `pull_request` to `main`:
-`check` (lint, detekt, ktlint), `test` (JVM unit tests),
-`build` (AAR + sample APK, AAR artifact). Dependabot runs weekly for
-gradle and GitHub Actions.
+One consolidated workflow (`ci.yml`) on `push` / `pull_request` to
+`main`, three jobs: Lint (version-pin guard, lint, detekt, ktlint,
+`apiCheck`), Test (JVM unit tests), Build (AAR + sample APK, AAR
+artifact). Docs-only changes are skipped via `paths-ignore`; the
+shared Gradle cache is written only by `main`, PRs restore it
+read-only. Dependabot runs weekly for gradle and GitHub Actions.
 
 Instrumented tests (`:sample:connectedDebugAndroidTest`) run locally on
 the dev VM emulator only, not in CI: GitHub Linux runners have no
